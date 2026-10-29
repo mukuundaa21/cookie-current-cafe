@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 
 export const navLinks = [
@@ -113,5 +114,3 @@ function XIcon() {
     </svg>
   );
 }
-
-import { useState } from "react";
