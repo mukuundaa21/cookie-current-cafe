@@ -7,23 +7,23 @@ type Seller = {
 
 const sellers: Seller[] = [
   {
-    name: "House Pour",
-    description: "Our signature medium roast, smooth with a cocoa finish.",
+    name: "Honey Chilly Potatoes",
+    description: "Crispy fries glazed in honey and fiery chilli sauce, topped with sesame.",
     image:
-      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=900&q=80&auto=format&fit=crop",
     featured: true,
   },
   {
-    name: "French Toast Stack",
-    description: "Thick-cut brioche, caramelised bananas, maple butter.",
+    name: "Steamed Momos",
+    description: "Soft, fluffy dumplings steamed to perfection, with savoury fillings.",
     image:
-      "https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=900&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1496116218117-5a52f1ad9034?w=900&q=80&auto=format&fit=crop",
   },
   {
-    name: "Velvet Cappuccino",
-    description: "Silky microfoam over a double shot — the daily favourite.",
+    name: "Margherita Pizza",
+    description: "Crispy crust with tangy tomato sauce, fresh mozzarella and aromatic basil.",
     image:
-      "https://images.unsplash.com/photo-1497515114629-f71d768fd07c?w=900&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900&q=80&auto=format&fit=crop",
   },
 ];
 
