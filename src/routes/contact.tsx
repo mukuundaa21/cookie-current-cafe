@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 
+import { cafe } from "@/data/cafe";
+
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
@@ -8,7 +10,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Find Garuda Cafe in Indiranagar, Bengaluru. Address, opening hours, email, phone and how to reach us.",
+          "Find Garuda Cafe in Vijayanagar, Mysuru. Address, opening hours, email, phone and how to reach us.",
       },
       { property: "og:title", content: "Contact — Garuda Cafe" },
       {
@@ -27,7 +29,7 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
-const EMAIL = "hello@garudacafe.in";
+const EMAIL = cafe.email;
 
 function ContactPage() {
   const [name, setName] = useState("");
@@ -59,9 +61,12 @@ function ContactPage() {
               Visit us
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-ink/80">
-              12, Brick Lane, Indiranagar
-              <br />
-              Bengaluru 560038
+              {cafe.addressLines.map((line, i) => (
+                <span key={line}>
+                  {i > 0 && <br />}
+                  {line}
+                </span>
+              ))}
             </p>
           </div>
           <div>
@@ -69,9 +74,12 @@ function ContactPage() {
               Opening hours
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-ink/80">
-              Mon–Fri: 7:30 am – 9:00 pm
-              <br />
-              Sat–Sun: 8:00 am – 10:30 pm
+              {cafe.hoursLines.map((line, i) => (
+                <span key={line}>
+                  {i > 0 && <br />}
+                  {line}
+                </span>
+              ))}
             </p>
           </div>
           <div>
@@ -83,8 +91,8 @@ function ContactPage() {
                 {EMAIL}
               </a>
               <br />
-              <a className="underline hover:text-magenta" href="tel:+919876543210">
-                +91 98765 43210
+              <a className="underline hover:text-magenta" href={`tel:${cafe.phoneHref}`}>
+                {cafe.phoneDisplay}
               </a>
             </p>
           </div>
@@ -156,7 +164,7 @@ function ContactPage() {
           <h2 className="font-display text-2xl font-bold text-ink">Find us</h2>
           <iframe
             title="Map showing Garuda Cafe's location"
-            src="https://www.google.com/maps?q=Indiranagar%2C%20Bengaluru&z=15&output=embed"
+            src="https://www.google.com/maps?q=Vidyavardhaka%20Engineering%20College%2C%20Vijayanagar%2C%20Mysuru%2C%20Karnataka&z=15&output=embed"
             width="100%"
             height="450"
             loading="lazy"

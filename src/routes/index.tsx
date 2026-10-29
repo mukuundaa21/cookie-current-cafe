@@ -14,20 +14,21 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Garuda Cafe: freshly baked, honestly brewed. See our best sellers, our story, and drop by in Indiranagar, Bengaluru.",
+          "Garuda Cafe in Vijayanagar, Mysuru: honey chilli potatoes, momos, pizza, sizzlers, shakes and mocktails — made fresh every day.",
       },
       { property: "og:title", content: "Garuda Cafe — Slow mornings, strong coffee" },
       {
         property: "og:description",
         content:
-          "Freshly baked, honestly brewed. Best sellers, our story and how to find us.",
+          "Momos, honey chilli potatoes, pizza and more in Vijayanagar, Mysuru. See our best sellers and how to find us.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Garuda Cafe — Slow mornings, strong coffee" },
       {
         name: "twitter:description",
-        content: "Freshly baked, honestly brewed. Best sellers, our story and how to find us.",
+        content:
+          "Momos, honey chilli potatoes, pizza and more in Vijayanagar, Mysuru. See our best sellers and how to find us.",
       },
     ],
   }),
