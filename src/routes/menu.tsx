@@ -9,19 +9,21 @@ export const Route = createFileRoute("/menu")({
       {
         name: "description",
         content:
-          "Coffee, cold drinks, bakes and bites at Garuda Cafe — freshly baked and honestly brewed.",
+          "Soups, starters, momos, noodles, rice, burgers, pizza, pasta, fries, sizzlers, shakes and mocktails at Garuda Cafe, Mysuru.",
       },
       { property: "og:title", content: "Menu — Garuda Cafe" },
       {
         property: "og:description",
-        content: "Coffee, cold drinks, bakes and bites at Garuda Cafe.",
+        content:
+          "Soups to sizzlers, momos to mocktails — the full Garuda Cafe menu.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Menu — Garuda Cafe" },
       {
         name: "twitter:description",
-        content: "Coffee, cold drinks, bakes and bites at Garuda Cafe.",
+        content:
+          "Soups to sizzlers, momos to mocktails — the full Garuda Cafe menu.",
       },
     ],
   }),
@@ -37,7 +39,8 @@ function MenuPage() {
             Menu
           </h1>
           <p className="mt-3 text-paper">
-            Everything is baked and brewed fresh through the day.
+            Everything is made fresh through the day, from
+            morning soups to late-night mocktails.
           </p>
         </div>
       </header>
