@@ -50,7 +50,7 @@ export function Hero() {
       // Warm the browser cache so scrubbing stays smooth
       for (let i = 2; i <= count; i++) {
         const img = new Image();
-        img.src = heroFrameUrl(i);
+        img.src = frameAt(i);
       }
     });
     return () => {
@@ -99,7 +99,7 @@ export function Hero() {
       <div className="sticky top-0 h-screen overflow-hidden">
         {frameCount > 0 ? (
           <img
-            src={heroFrameUrl(currentFrame)}
+            src={frameAt(currentFrame)}
             alt=""
             aria-hidden="true"
             className="absolute inset-0 h-full w-full object-cover"
@@ -138,7 +138,7 @@ export function Hero() {
           {frameCount === 0 && (
             <p className="mt-8 max-w-md rounded-lg bg-ink/40 px-4 py-2 text-xs text-paper/90">
               Hero frames placeholder — drop your JPEG frames into
-              /public/assets/hero-frames/ (frame_001.jpg, frame_002.jpg, …)
+              /public/assets/hero-frames/ (ezgif-frame-020.jpg, ezgif-frame-021.jpg, …)
               and the video will scrub as you scroll.
             </p>
           )}
