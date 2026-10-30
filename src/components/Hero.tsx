@@ -1,7 +1,7 @@
 // ============= Full file contents =============
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { frameAt } from "@/data/heroFrames";
+import { heroFramesConfig, frameAt } from "@/data/heroFrames";
 
 /**
  * Counts how many consecutive frames exist starting at frame 1 of the animation
