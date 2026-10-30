@@ -17,7 +17,7 @@ const sellers: Seller[] = [
     name: "Steamed Momos",
     description: "Soft, fluffy dumplings steamed to perfection, with savoury fillings.",
     image:
-      "https://images.unsplash.com/photo-1496116218117-5a52f1ad9034?w=900&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=900&q=80&auto=format&fit=crop",
   },
   {
     name: "Margherita Pizza",
