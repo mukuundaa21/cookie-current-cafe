@@ -1,149 +1,322 @@
-// ============= Full file contents =============
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { heroFramesConfig, frameAt } from "@/data/heroFrames";
 
 /**
- * Counts how many consecutive frames exist starting at frame 1 of the animation
- * (i.e. heroFramesConfig.firstFrame). Probes in small parallel batches and
- * stops at the first missing frame.
+ * Loads and decodes one image.
+ *
+ * Returns null if the image does not exist or fails to load.
  */
-async function probeFrameCount(): Promise<number> {
-  const loadOne = (n: number) =>
-    new Promise<boolean>((resolve) => {
-      const img = new Image();
-      img.onload = () => resolve(true);
-      img.onerror = () => resolve(false);
-      img.src = frameAt(n);
-    });
+function loadFrame(
+  ordinal: number
+): Promise<HTMLImageElement | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
 
-  let cursor = 1;
-  let found = 0;
-  while (cursor <= heroFramesConfig.maxFrames) {
-    const batch: Promise<{ ok: boolean }>[] = [];
-    for (let k = 0; k < 8 && cursor <= heroFramesConfig.maxFrames; k++, cursor++) {
-      batch.push(loadOne(cursor).then((ok) => ({ ok })));
-    }
-    const results = await Promise.all(batch);
-    for (const r of results) {
-      if (!r.ok) return found;
-      found++;
-    }
-  }
-  return found;
+    img.decoding = "async";
+
+    img.onload = async () => {
+      try {
+        if (typeof img.decode === "function") {
+          await img.decode();
+        }
+      } catch {
+        // The image may already be decoded.
+      }
+
+      resolve(img);
+    };
+
+    img.onerror = () => resolve(null);
+
+    img.src = frameAt(ordinal);
+  });
 }
 
 /**
- * Preloads frames in order with limited concurrency so early frames are
- * ready for scrubbing while later ones stream in the background.
- * Returns a cancel function.
+ * Draws an image onto a canvas using cover behaviour.
+ * Similar to CSS object-fit: cover.
  */
-function preloadFrames(
-  count: number,
-  onLoaded: (n: number) => void,
-): () => void {
-  let cancelled = false;
-  let next = 2; // frame 1 is already loaded by the probe
-  const loadOne = (n: number) =>
-    new Promise<void>((resolve) => {
-      const img = new Image();
-      img.onload = () => resolve();
-      img.onerror = () => resolve();
-      img.src = frameAt(n);
-    });
-  const worker = async () => {
-    while (!cancelled) {
-      const n = next++;
-      if (n > count) return;
-      await loadOne(n);
-      if (!cancelled) onLoaded(n);
-    }
-  };
-  void worker();
-  void worker();
-  void worker();
-  void worker();
-  return () => {
-    cancelled = true;
-  };
+function drawCover(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  width: number,
+  height: number
+) {
+  const imageRatio = img.naturalWidth / img.naturalHeight;
+  const canvasRatio = width / height;
+
+  let drawWidth: number;
+  let drawHeight: number;
+
+  if (imageRatio > canvasRatio) {
+    drawHeight = height;
+    drawWidth = height * imageRatio;
+  } else {
+    drawWidth = width;
+    drawHeight = width / imageRatio;
+  }
+
+  const x = (width - drawWidth) / 2;
+  const y = (height - drawHeight) / 2;
+
+  ctx.clearRect(0, 0, width, height);
+  ctx.drawImage(img, x, y, drawWidth, drawHeight);
 }
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  // All decoded images are stored here.
+  // Index 1 represents the first animation frame.
+  const framesRef = useRef<(HTMLImageElement | null)[]>([]);
+
+  const currentFrameRef = useRef(1);
+  const lastDrawnRef = useRef(0);
+
   const [frameCount, setFrameCount] = useState(0);
-  const [renderFrame, setRenderFrame] = useState(1);
 
-  const displayRef = useRef(1); // fractional frame currently displayed
-  const targetRef = useRef(1); // frame the scroll position maps to
-  const renderedRef = useRef(1);
-  const loadedUpToRef = useRef(1); // highest frame fully loaded, in order
-  const loadedSetRef = useRef<Set<number>>(new Set([1]));
-
-  // Detect frames on mount (browser only), then stream them in order
+  /**
+   * STEP 1:
+   * Load all frames exactly once.
+   *
+   * Images are loaded in small parallel batches.
+   * Loading stops at the first missing frame.
+   */
   useEffect(() => {
     let cancelled = false;
-    let cancelPreload: (() => void) | undefined;
-    probeFrameCount().then((count) => {
-      if (cancelled || count === 0) return;
-      setFrameCount(count);
-      cancelPreload = preloadFrames(count, (n) => {
-        loadedSetRef.current.add(n);
-        let next = loadedUpToRef.current;
-        while (loadedSetRef.current.has(next + 1)) next++;
-        loadedUpToRef.current = next;
-      });
-    });
+
+    async function loadAllFrames() {
+      framesRef.current = [];
+
+      let ordinal = 1;
+      let loadedCount = 0;
+
+      const concurrency = heroFramesConfig.preloadConcurrency;
+
+      while (ordinal <= heroFramesConfig.maxFrames) {
+        if (cancelled) return;
+
+        const batchOrdinals = Array.from(
+          { length: Math.min(
+            concurrency,
+            heroFramesConfig.maxFrames - ordinal + 1
+          ) },
+          (_, index) => ordinal + index
+        );
+
+        const results = await Promise.all(
+          batchOrdinals.map(loadFrame)
+        );
+
+        if (cancelled) return;
+
+        let foundMissingFrame = false;
+
+        for (let i = 0; i < results.length; i++) {
+          const img = results[i];
+          const frameNumber = batchOrdinals[i];
+
+          if (!img) {
+            foundMissingFrame = true;
+            break;
+          }
+
+          framesRef.current[frameNumber] = img;
+          loadedCount++;
+        }
+
+        if (foundMissingFrame) break;
+
+        ordinal += batchOrdinals.length;
+      }
+
+      if (!cancelled) {
+        setFrameCount(loadedCount);
+      }
+    }
+
+    void loadAllFrames();
+
     return () => {
       cancelled = true;
-      cancelPreload?.();
     };
   }, []);
 
-  // Smooth scrub: every animation frame, ease the displayed frame toward
-  // the scroll target and only ever show frames that finished loading.
+  /**
+   * STEP 2:
+   * Set up the Canvas renderer.
+   *
+   * Scroll position directly determines the frame.
+   * No artificial easing or React state updates per frame.
+   */
   useEffect(() => {
     if (frameCount === 0) return;
 
-    const ease = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? 1
-      : 0.22;
-    let raf = 0;
-    const tick = () => {
-      const el = sectionRef.current;
-      if (el) {
-        const rect = el.getBoundingClientRect();
-        const scrollable = rect.height - window.innerHeight;
-        const progress =
-          scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 0;
-        targetRef.current = 1 + progress * (frameCount - 1);
-      }
-      const target = targetRef.current;
-      let next = displayRef.current + (target - displayRef.current) * ease;
-      if (Math.abs(target - next) < 0.02) next = target;
-      if (next > loadedUpToRef.current) next = loadedUpToRef.current;
-      displayRef.current = next;
+    const section = sectionRef.current;
+    const canvas = canvasRef.current;
 
-      const rounded = Math.round(next);
-      if (rounded !== renderedRef.current) {
-        renderedRef.current = rounded;
-        setRenderFrame(rounded);
+    if (!section || !canvas) return;
+
+    const ctx = canvas.getContext("2d", {
+      alpha: false,
+    });
+
+    if (!ctx) return;
+
+    let raf = 0;
+
+    /**
+     * Resize canvas according to display dimensions.
+     * Device pixel ratio is capped at 2 for performance.
+     */
+    const resizeCanvas = () => {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+
+      if (!width || !height) return;
+
+      const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        2
+      );
+
+      const pixelWidth = Math.round(width * dpr);
+      const pixelHeight = Math.round(height * dpr);
+
+      if (
+        canvas.width !== pixelWidth ||
+        canvas.height !== pixelHeight
+      ) {
+        canvas.width = pixelWidth;
+        canvas.height = pixelHeight;
       }
-      raf = requestAnimationFrame(tick);
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Redraw current frame after resizing.
+      const img = framesRef.current[currentFrameRef.current];
+
+      if (img) {
+        drawCover(ctx, img, width, height);
+        lastDrawnRef.current = currentFrameRef.current;
+      }
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+
+    /**
+     * Draw the currently selected frame.
+     */
+    const renderFrame = (frame: number) => {
+      if (frame === lastDrawnRef.current) return;
+
+      const img = framesRef.current[frame];
+
+      // Never replace a good frame with a missing image.
+      if (!img) return;
+
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+
+      if (!width || !height) return;
+
+      drawCover(ctx, img, width, height);
+
+      lastDrawnRef.current = frame;
+    };
+
+    /**
+     * Calculate the correct frame from scroll position.
+     *
+     * Top of section = first frame.
+     * Bottom of section = last frame.
+     */
+    const updateScrollFrame = () => {
+      const rect = section.getBoundingClientRect();
+
+      const scrollableDistance =
+        rect.height - window.innerHeight;
+
+      const progress =
+        scrollableDistance > 0
+          ? Math.min(
+              1,
+              Math.max(0, -rect.top / scrollableDistance)
+            )
+          : 0;
+
+      const frame =
+        1 + Math.round(progress * (frameCount - 1));
+
+      currentFrameRef.current = Math.min(
+        frameCount,
+        Math.max(1, frame)
+      );
+
+      renderFrame(currentFrameRef.current);
+    };
+
+    /**
+     * Synchronize updates with the browser refresh cycle.
+     * Multiple scroll events are grouped into one render.
+     */
+    const scheduleUpdate = () => {
+      if (raf) return;
+
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        updateScrollFrame();
+      });
+    };
+
+    // Initial canvas setup.
+    resizeCanvas();
+    updateScrollFrame();
+
+    // Passive scrolling listener.
+    window.addEventListener(
+      "scroll",
+      scheduleUpdate,
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "resize",
+      resizeCanvas,
+      { passive: true }
+    );
+
+    return () => {
+      window.removeEventListener(
+        "scroll",
+        scheduleUpdate
+      );
+
+      window.removeEventListener(
+        "resize",
+        resizeCanvas
+      );
+
+      if (raf) {
+        cancelAnimationFrame(raf);
+      }
+    };
   }, [frameCount]);
 
   return (
-    <section ref={sectionRef} className="relative" style={{ height: "280vh" }}>
+    <section
+      ref={sectionRef}
+      className="relative"
+      style={{ height: "280vh" }}
+    >
       <div className="sticky top-0 h-screen overflow-hidden">
+
+        {/* Canvas-based scrolling animation */}
         {frameCount > 0 ? (
-          <img
-            src={frameAt(renderFrame)}
-            alt=""
+          <canvas
+            ref={canvasRef}
             aria-hidden="true"
-            decoding="async"
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full"
           />
         ) : (
           <div
@@ -156,37 +329,41 @@ export function Hero() {
           />
         )}
 
-        {/* Soft scrim so the headline stays readable */}
+        {/* Soft scrim for text readability */}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-ink/30"
         />
 
+        {/* Hero content */}
         <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center">
+
           <h1 className="font-display text-5xl font-bold text-mustard sm:text-6xl md:text-7xl">
             Slow mornings, strong coffee.
           </h1>
+
           <p className="mt-4 max-w-xl text-lg text-paper">
-            Freshly baked, honestly brewed — your neighbourhood corner for
-            unhurried cups and warm plates.
+            Freshly baked, honestly brewed — your neighbourhood
+            corner for unhurried cups and warm plates.
           </p>
+
           <Link
             to="/menu"
             className="mt-8 rounded-full bg-mustard px-8 py-3 font-semibold text-ink shadow-lg transition-colors hover:bg-mustard/90"
           >
             See the menu
           </Link>
+
           {frameCount === 0 && (
             <p className="mt-8 max-w-md rounded-lg bg-ink/40 px-4 py-2 text-xs text-paper/90">
-              Hero frames placeholder — drop your JPEG frames into
-              /public/assets/hero-frames/ (ezgif-frame-020.jpg, ezgif-frame-021.jpg, …)
-              and the video will scrub as you scroll.
+              Preparing hero animation...
             </p>
           )}
         </div>
 
-        {/* Thin magenta line near the bottom of the hero */}
+        {/* Thin magenta line */}
         <div className="absolute bottom-6 left-0 right-0 h-[3px] bg-magenta" />
+
       </div>
     </section>
   );
