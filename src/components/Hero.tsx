@@ -1,13 +1,12 @@
+// ============= Full file contents =============
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  heroFramesConfig,
-  frameAt,
-} from "@/data/heroFrames";
+import { frameAt } from "@/data/heroFrames";
 
 /**
- * Counts how many consecutive frames exist starting at heroFramesConfig.firstFrame.
- * Probes in small parallel batches and stops at the first missing frame.
+ * Counts how many consecutive frames exist starting at frame 1 of the animation
+ * (i.e. heroFramesConfig.firstFrame). Probes in small parallel batches and
+ * stops at the first missing frame.
  */
 async function probeFrameCount(): Promise<number> {
   const loadOne = (n: number) =>
@@ -21,10 +20,9 @@ async function probeFrameCount(): Promise<number> {
   let cursor = 1;
   let found = 0;
   while (cursor <= heroFramesConfig.maxFrames) {
-    const batch: Promise<{ n: number; ok: boolean }>[] = [];
+    const batch: Promise<{ ok: boolean }>[] = [];
     for (let k = 0; k < 8 && cursor <= heroFramesConfig.maxFrames; k++, cursor++) {
-      const n = cursor;
-      batch.push(loadOne(n).then((ok) => ({ n, ok })));
+      batch.push(loadOne(cursor).then((ok) => ({ ok })));
     }
     const results = await Promise.all(batch);
     for (const r of results) {
@@ -35,63 +33,105 @@ async function probeFrameCount(): Promise<number> {
   return found;
 }
 
+/**
+ * Preloads frames in order with limited concurrency so early frames are
+ * ready for scrubbing while later ones stream in the background.
+ * Returns a cancel function.
+ */
+function preloadFrames(
+  count: number,
+  onLoaded: (n: number) => void,
+): () => void {
+  let cancelled = false;
+  let next = 2; // frame 1 is already loaded by the probe
+  const loadOne = (n: number) =>
+    new Promise<void>((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve();
+      img.onerror = () => resolve();
+      img.src = frameAt(n);
+    });
+  const worker = async () => {
+    while (!cancelled) {
+      const n = next++;
+      if (n > count) return;
+      await loadOne(n);
+      if (!cancelled) onLoaded(n);
+    }
+  };
+  void worker();
+  void worker();
+  void worker();
+  void worker();
+  return () => {
+    cancelled = true;
+  };
+}
+
 export function Hero() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [frameCount, setFrameCount] = useState(0);
-  const [currentFrame, setCurrentFrame] = useState(0);
+  const [renderFrame, setRenderFrame] = useState(1);
 
-  // Detect frames on mount (browser only)
+  const displayRef = useRef(1); // fractional frame currently displayed
+  const targetRef = useRef(1); // frame the scroll position maps to
+  const renderedRef = useRef(1);
+  const loadedUpToRef = useRef(1); // highest frame fully loaded, in order
+  const loadedSetRef = useRef<Set<number>>(new Set([1]));
+
+  // Detect frames on mount (browser only), then stream them in order
   useEffect(() => {
     let cancelled = false;
+    let cancelPreload: (() => void) | undefined;
     probeFrameCount().then((count) => {
       if (cancelled || count === 0) return;
       setFrameCount(count);
-      setCurrentFrame(1);
-      // Warm the browser cache so scrubbing stays smooth
-      for (let i = 2; i <= count; i++) {
-        const img = new Image();
-        img.src = frameAt(i);
-      }
+      cancelPreload = preloadFrames(count, (n) => {
+        loadedSetRef.current.add(n);
+        let next = loadedUpToRef.current;
+        while (loadedSetRef.current.has(next + 1)) next++;
+        loadedUpToRef.current = next;
+      });
     });
     return () => {
       cancelled = true;
+      cancelPreload?.();
     };
   }, []);
 
-  // Scrub frames with scroll position
+  // Smooth scrub: every animation frame, ease the displayed frame toward
+  // the scroll target and only ever show frames that finished loading.
   useEffect(() => {
     if (frameCount === 0) return;
 
+    const ease = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? 1
+      : 0.22;
     let raf = 0;
-    const update = () => {
-      raf = 0;
+    const tick = () => {
       const el = sectionRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const scrollable = rect.height - window.innerHeight;
-      const progress =
-        scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 0;
-      setCurrentFrame(
-        1 + Math.round(progress * (frameCount - 1)),
-      );
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
+      if (el) {
+        const rect = el.getBoundingClientRect();
+        const scrollable = rect.height - window.innerHeight;
+        const progress =
+          scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 0;
+        targetRef.current = 1 + progress * (frameCount - 1);
+      }
+      const target = targetRef.current;
+      let next = displayRef.current + (target - displayRef.current) * ease;
+      if (Math.abs(target - next) < 0.02) next = target;
+      if (next > loadedUpToRef.current) next = loadedUpToRef.current;
+      displayRef.current = next;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      update();
-      return;
-    }
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    update();
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
+      const rounded = Math.round(next);
+      if (rounded !== renderedRef.current) {
+        renderedRef.current = rounded;
+        setRenderFrame(rounded);
+      }
+      raf = requestAnimationFrame(tick);
     };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   }, [frameCount]);
 
   return (
@@ -99,9 +139,10 @@ export function Hero() {
       <div className="sticky top-0 h-screen overflow-hidden">
         {frameCount > 0 ? (
           <img
-            src={frameAt(currentFrame)}
+            src={frameAt(renderFrame)}
             alt=""
             aria-hidden="true"
+            decoding="async"
             className="absolute inset-0 h-full w-full object-cover"
           />
         ) : (
