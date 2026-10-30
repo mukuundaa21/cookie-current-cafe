@@ -3,7 +3,7 @@ export function OwnerStory() {
     <section className="bg-turquoise">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-24">
         <img
-          src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=900&q=80&auto=format&fit=crop"
+          src="/assets/owner.jpg"
           alt="Portrait of the cafe owner behind the counter"
           loading="lazy"
           width={900}
