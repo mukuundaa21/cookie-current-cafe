@@ -4,11 +4,6 @@
  * Export your scroll video as JPEG frames and drop the originals in:
  *   /public/assets/hero-frames/
  *
- * The site serves lighter, web-optimized copies of those frames from
- * /public/assets/hero-frames-web/ (same file names). Keep both folders in
- * sync when re-exporting: originals in hero-frames, optimized in
- * hero-frames-web (max 1600px wide is plenty).
- *
  * Name frames sequentially (ezgif naming), with no gaps:
  *   ezgif-frame-020.jpg, ezgif-frame-021.jpg, ezgif-frame-022.jpg, ...
  *
@@ -16,8 +11,8 @@
  * through them as the visitor scrolls the home page.
  */
 export const heroFramesConfig = {
-  /** Public folder served to the browser (optimized copies). */
-  folder: "/assets/hero-frames-web",
+  /** Public folder that holds the JPEG frames (do not change). */
+  folder: "/assets/hero-frames",
   /** Frame file naming pattern from ezgif export: ezgif-frame-020.jpg ... */
   fileName: (n: number) => `ezgif-frame-${String(n).padStart(3, "0")}.jpg`,
   /** First frame number present in the folder. */
