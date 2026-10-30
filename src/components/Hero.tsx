@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   heroFramesConfig,
-  heroFrameUrl,
+  frameAt,
 } from "@/data/heroFrames";
 
 /**
@@ -15,10 +15,11 @@ async function probeFrameCount(): Promise<number> {
       const img = new Image();
       img.onload = () => resolve(true);
       img.onerror = () => resolve(false);
-      img.src = heroFrameUrl(n);
+      img.src = frameAt(n);
     });
 
-  let cursor = heroFramesConfig.firstFrame;
+  let cursor = 1;
+  let found = 0;
   while (cursor <= heroFramesConfig.maxFrames) {
     const batch: Promise<{ n: number; ok: boolean }>[] = [];
     for (let k = 0; k < 8 && cursor <= heroFramesConfig.maxFrames; k++, cursor++) {
@@ -27,10 +28,11 @@ async function probeFrameCount(): Promise<number> {
     }
     const results = await Promise.all(batch);
     for (const r of results) {
-      if (!r.ok) return r.n - heroFramesConfig.firstFrame;
+      if (!r.ok) return found;
+      found++;
     }
   }
-  return heroFramesConfig.maxFrames - heroFramesConfig.firstFrame + 1;
+  return found;
 }
 
 export function Hero() {
