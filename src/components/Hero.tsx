@@ -338,12 +338,7 @@ export function Hero() {
        {/* Hero content */}
 <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center">
 
-  <Link
-    to="/menu"
-   className="relative top-6 rounded-full bg-mustard px-8 py-3 font-semibold text-ink shadow-lg transition-colors hover:bg-mustard/90"
-  >
-    See the menu
-  </Link>
+  
 
   {frameCount === 0 && (
     <p className="mt-8 max-w-md rounded-lg bg-ink/40 px-4 py-2 text-xs text-paper/90">
