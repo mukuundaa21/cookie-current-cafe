@@ -1,35 +1,56 @@
 /**
  * Hero scroll-video frame configuration.
  *
- * Export your scroll video as JPEG frames and drop the originals in:
- *   /public/assets/hero-frames/
+ * Place JPEG frames inside:
+ * public/assets/hero-frames/
  *
- * Name frames sequentially (ezgif naming), with no gaps:
- *   ezgif-frame-020.jpg, ezgif-frame-021.jpg, ezgif-frame-022.jpg, ...
- *
- * The hero detects how many frames exist automatically and scrubs
- * through them as the visitor scrolls the home page.
+ * Expected filenames:
+ * ezgif-frame-020.jpg
+ * ezgif-frame-021.jpg
+ * ezgif-frame-022.jpg
+ * ...
  */
+
 export const heroFramesConfig = {
-  /** Public folder that holds the JPEG frames (do not change). */
+  // Public folder containing the JPEG frames
   folder: "/assets/hero-frames",
-  /** Frame file naming pattern from ezgif export: ezgif-frame-020.jpg ... */
-  fileName: (n: number) => `ezgif-frame-${String(n).padStart(3, "0")}.jpg`,
-  /** First frame number present in the folder. */
+
+  // ezgif sequential filename pattern
+  fileName: (n: number) =>
+    `ezgif-frame-${String(n).padStart(3, "0")}.jpg`,
+
+  // First actual frame in your sequence
   firstFrame: 20,
-  /** Upper bound when probing for frames. */
+
+  // Maximum number of frames to check
   maxFrames: 400,
+
+  // Number of images downloaded simultaneously
+  preloadConcurrency: 8,
 };
 
-/** Absolute frame-number URL, e.g. frame 25 -> /assets/hero-frames/ezgif-frame-025.jpg */
+/**
+ * Generates the URL of an absolute frame number.
+ *
+ * Example:
+ * 20 -> /assets/hero-frames/ezgif-frame-020.jpg
+ */
+
 export function heroFrameUrl(n: number): string {
   return `${heroFramesConfig.folder}/${heroFramesConfig.fileName(n)}`;
 }
 
 /**
- * URL for the i-th frame of the animation (1-based ordinal).
- * Maps ordinal 1 -> heroFramesConfig.firstFrame, ordinal 2 -> firstFrame + 1, ...
+ * Converts a 1-based animation position into
+ * its corresponding actual filename.
+ *
+ * Ordinal 1 -> frame 020
+ * Ordinal 2 -> frame 021
+ * Ordinal 3 -> frame 022
  */
+
 export function frameAt(ordinal: number): string {
-  return heroFrameUrl(heroFramesConfig.firstFrame + ordinal - 1);
+  return heroFrameUrl(
+    heroFramesConfig.firstFrame + ordinal - 1
+  );
 }
