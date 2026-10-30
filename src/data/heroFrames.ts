@@ -1,10 +1,10 @@
 /**
  * Hero scroll-video frame configuration.
  *
- * Export your scroll video as JPEG frames and drop them in:
+ * Export your scroll video as JPEG frames and drop the originals in:
  *   /public/assets/hero-frames/
  *
- * Name them sequentially (ezgif naming), with no gaps:
+ * Name frames sequentially (ezgif naming), with no gaps:
  *   ezgif-frame-020.jpg, ezgif-frame-021.jpg, ezgif-frame-022.jpg, ...
  *
  * The hero detects how many frames exist automatically and scrubs
