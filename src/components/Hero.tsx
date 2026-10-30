@@ -72,7 +72,7 @@ export function Hero() {
       const progress =
         scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 0;
       setCurrentFrame(
-        1 + Math.round(progress * (frameCount - heroFramesConfig.firstFrame)),
+        1 + Math.round(progress * (frameCount - 1)),
       );
     };
     const onScroll = () => {
