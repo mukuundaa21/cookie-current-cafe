@@ -1,14 +1,13 @@
 GARUDA CAFE — HERO SCROLL VIDEO FRAMES
 
-Put your exported JPEG frames in this folder:
+This folder holds the exported JPEG frames from ezgif:
 
-  public/assets/hero-frames/frame_001.jpg
-  public/assets/hero-frames/frame_002.jpg
-  public/assets/hero-frames/frame_003.jpg
-  ... and so on, in order, starting at 001.
+  public/assets/hero-frames/ezgif-frame-001.jpg
+  public/assets/hero-frames/ezgif-frame-002.jpg
+  public/assets/hero-frames/ezgif-frame-003.jpg
+  ... and so on, in order, up to ezgif-frame-240.jpg.
 
-Naming rule: exactly "frame_" + a 3-digit number + ".jpg"
-(frame_001.jpg, frame_002.jpg, ... frame_012.jpg, frame_100.jpg, ...).
+Naming rule: exactly "ezgif-frame-" + a 3-digit number + ".jpg"
 
 Keep the numbers consecutive with no gaps — the site stops counting at the
 first missing frame. As the visitor scrolls the home page, the hero scrubs
