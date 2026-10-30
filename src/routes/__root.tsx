@@ -11,7 +11,7 @@ import {
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import appCss from "../styles.css?url";
-import backgroundAsset from "@/assets/cafe-background.png.asset.json";
+
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -138,7 +138,9 @@ function RootComponent() {
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${backgroundAsset.url})` }}
+        style={{
+  backgroundImage: "url('/assets/cafe-background.png')",
+}}
       />
       <div className="flex min-h-screen flex-col">
         <Navbar />
