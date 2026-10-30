@@ -335,34 +335,25 @@ export function Hero() {
           className="absolute inset-0 bg-ink/30"
         />
 
-        {/* Hero content */}
-        <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center">
+       {/* Hero content */}
+<div className="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center">
 
-          <h1 className="font-display text-5xl font-bold text-mustard sm:text-6xl md:text-7xl">
-            Slow mornings, strong coffee.
-          </h1>
+  <Link
+    to="/menu"
+    className="rounded-full bg-mustard px-8 py-3 font-semibold text-ink shadow-lg transition-colors hover:bg-mustard/90"
+  >
+    See the menu
+  </Link>
 
-          <p className="mt-4 max-w-xl text-lg text-paper">
-            Freshly baked, honestly brewed — your neighbourhood
-            corner for unhurried cups and warm plates.
-          </p>
+  {frameCount === 0 && (
+    <p className="mt-8 max-w-md rounded-lg bg-ink/40 px-4 py-2 text-xs text-paper/90">
+      Preparing hero animation...
+    </p>
+  )}
+</div>
 
-          <Link
-            to="/menu"
-            className="mt-8 rounded-full bg-mustard px-8 py-3 font-semibold text-ink shadow-lg transition-colors hover:bg-mustard/90"
-          >
-            See the menu
-          </Link>
-
-          {frameCount === 0 && (
-            <p className="mt-8 max-w-md rounded-lg bg-ink/40 px-4 py-2 text-xs text-paper/90">
-              Preparing hero animation...
-            </p>
-          )}
-        </div>
-
-        {/* Thin magenta line */}
-        <div className="absolute bottom-6 left-0 right-0 h-[3px] bg-magenta" />
+{/* Thin magenta line */}
+<div className="absolute bottom-6 left-0 right-0 h-[3px] bg-magenta" />
 
       </div>
     </section>
