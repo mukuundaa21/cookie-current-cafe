@@ -27,7 +27,7 @@ export function OwnerStory() {
             chair; the corner seat by the window is waiting for you.
           </p>
           <p className="mt-6 font-display text-lg font-semibold text-mustard">
-            — Meera, owner &amp; head barista
+            —  Garuda Cafe, Mysore
           </p>
         </div>
       </div>
