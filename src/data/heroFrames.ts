@@ -21,7 +21,7 @@ export const heroFramesConfig = {
   maxFrames: 400,
 };
 
-/** Absolute frame-number URL, e.g. frame 25 -> /assets/hero-frames-web/ezgif-frame-025.jpg */
+/** Absolute frame-number URL, e.g. frame 25 -> /assets/hero-frames/ezgif-frame-025.jpg */
 export function heroFrameUrl(n: number): string {
   return `${heroFramesConfig.folder}/${heroFramesConfig.fileName(n)}`;
 }
