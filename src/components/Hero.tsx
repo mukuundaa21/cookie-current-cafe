@@ -340,7 +340,7 @@ export function Hero() {
 
   <Link
     to="/menu"
-    className="mt-18 rounded-full bg-mustard px-8 py-3 font-semibold text-ink shadow-lg transition-colors hover:bg-mustard/90"
+    className="mt-[72px] rounded-full bg-mustard px-8 py-3 font-semibold text-ink shadow-lg transition-colors hover:bg-mustard/90"
   >
     See the menu
   </Link>
