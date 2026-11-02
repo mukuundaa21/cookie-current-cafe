@@ -11,6 +11,8 @@ export const cafe = {
   ],
   hoursLines: ["10:00 am – 10:00 pm", "Open every day, including weekends"],
   email: "garudacafemysore@gmail.com",
+  mobileDisplay: "7975 956 327",
+  mobileHref: "+917975956327",
   phoneDisplay: "0821 450 9789",
   phoneHref: "+918214509789",
 } as const;
