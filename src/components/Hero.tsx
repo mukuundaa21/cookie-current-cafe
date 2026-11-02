@@ -118,7 +118,7 @@ export function Hero() {
           const img = results[i];
           const frameNumber = batchOrdinals[i];
 
-          if (!img) {
+          if (!img || frameNumber === undefined) {
             foundMissingFrame = true;
             break;
           }
