@@ -1,28 +1,39 @@
-import { Link } from "@tanstack/react-router";
+// Gallery photos — Garuda Cafe originals served from the CDN.
+// To add a photo: upload it via chat and point a new .asset.json here.
+import galleryPizza from "@/assets/gallery-pizza.jpg.asset.json";
+import galleryNachos from "@/assets/gallery-nachos.jpg.asset.json";
+import galleryBurger from "@/assets/gallery-burger.jpg.asset.json";
+import galleryGobi from "@/assets/gallery-gobi-manchurian.jpg.asset.json";
+import galleryFries from "@/assets/gallery-fries.jpg.asset.json";
+import gallerySoup from "@/assets/gallery-soup.jpg.asset.json";
+import gallerySandwich from "@/assets/gallery-sandwich.jpg.asset.json";
+import galleryMomos from "@/assets/gallery-paneer-momos.jpg.asset.json";
+import galleryKitkat from "@/assets/gallery-kitkat-shake.jpg.asset.json";
+import galleryFrappe from "@/assets/gallery-choco-frappe.jpg.asset.json";
 
-const row1 = [
-  "https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800&q=80&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=80&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1493857671505-72967e2e2760?w=800&q=80&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800&q=80&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=800&q=80&auto=format&fit=crop",
+type GalleryImage = { src: string; alt: string };
+
+const row1: GalleryImage[] = [
+  { src: galleryPizza.url, alt: "Farmhouse pizza fresh out of the oven" },
+  { src: galleryNachos.url, alt: "Mexican cheese nachos with salsa" },
+  { src: galleryBurger.url, alt: "Veg burger served with dip" },
+  { src: galleryGobi.url, alt: "Gobi Manchurian tossed in sauce" },
+  { src: galleryFries.url, alt: "Golden french fries" },
 ];
 
-const row2 = [
-  "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=80&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=800&q=80&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=800&q=80&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1512568400610-62da28bc8a13?w=800&q=80&auto=format&fit=crop",
+const row2: GalleryImage[] = [
+  { src: gallerySoup.url, alt: "Hot soup served with greens" },
+  { src: gallerySandwich.url, alt: "Grilled sandwich loaded with veggies" },
+  { src: galleryMomos.url, alt: "Steamed paneer momos with dips" },
+  { src: galleryKitkat.url, alt: "KitKat shake topped with ice cream" },
+  { src: galleryFrappe.url, alt: "Chocolate drizzled frappe" },
 ];
 
 function MarqueeRow({
   images,
   direction,
 }: {
-  images: string[];
+  images: GalleryImage[];
   direction: "left" | "right";
 }) {
   const doubled = [...images, ...images];
@@ -33,11 +44,11 @@ function MarqueeRow({
           direction === "left" ? "marquee-track-left" : "marquee-track-right"
         }`}
       >
-        {doubled.map((src, i) => (
+        {doubled.map((image, i) => (
           <img
-            key={`${src}-${i}`}
-            src={src}
-            alt={`Cafe moment ${(i % images.length) + 1}`}
+            key={`${image.src}-${i}`}
+            src={image.src}
+            alt={image.alt}
             loading="lazy"
             width={480}
             height={360}

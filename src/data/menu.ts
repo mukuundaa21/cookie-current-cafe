@@ -19,183 +19,148 @@ export const menu: MenuCategory[] = [
     items: [
       {
         name: "Veg Clear Soup",
-        description: "A warm bowl packed with fresh vegetables and aromatic herbs.",
-        price: "₹99",
+        description: "A light, clear broth simmered with fresh vegetables and herbs.",
+        price: "₹149",
       },
       {
-        name: "Hot and Sour Soup",
-        description: "A perfect balance of spicy and tangy.",
-        price: "₹99",
+        name: "Hot & Sour Soup",
+        description: "A perfect balance of spicy and tangy in every spoonful.",
+        price: "₹159",
       },
       {
-        name: "Man Chow Soup",
-        description: "Rich savoury broth with fresh vegetables, topped with crispy fried noodles.",
-        price: "₹119",
+        name: "Manchow Soup",
+        description: "Rich, dark broth topped with crispy fried noodles.",
+        price: "₹159",
       },
       {
         name: "Lemon Coriander Soup",
-        description: "A light, flavourful broth infused with lemon and fresh coriander.",
-        price: "₹119",
-      },
-      {
-        name: "Chinese Tom Yum Soup",
-        description: "A bold fusion of Thai and Chinese culinary magic.",
-        price: "₹119",
-      },
-      {
-        name: "Wonton Soup",
-        description: "Soft handmade wontons served in a flavourful aromatic broth.",
-        price: "₹119",
+        description: "Light and zesty, infused with lemon and fresh coriander.",
+        price: "₹159",
       },
     ],
   },
   {
-    title: "Starters",
+    title: "Starters – Potato",
     items: [
       {
-        name: "Chilly Garlic Potatoes",
-        description: "Crispy golden fries tossed in a fiery garlic sauce with a hint of tang.",
-        price: "₹119",
+        name: "Chilli Garlic Potato",
+        description: "Crispy potato tossed in a fiery chilli-garlic sauce.",
+        price: "₹199",
       },
       {
-        name: "Honey Chilly Potatoes",
-        description: "Crispy fries glazed in honey and fiery chilli sauce, topped with sesame.",
-        price: "₹149",
+        name: "Honey Chilli Potato",
+        description: "Golden fries glazed in honey and chilli, topped with sesame.",
+        price: "₹209",
+      },
+    ],
+  },
+  {
+    title: "Starters – Gobi",
+    items: [
+      {
+        name: "Chilli Gobi",
+        description: "Crisp cauliflower florets in a bold chilli-garlic sauce.",
+        price: "₹199",
       },
       {
-        name: "Singaporean Potatoes",
-        description: "Golden potatoes tossed in a bold, aromatic spice blend with a hint of sweetness.",
-        price: "₹149",
-      },
-      {
-        name: "Chilly Gobi",
-        description: "Crispy cauliflower florets in a bold, spicy chilli-garlic sauce.",
-        price: "₹139",
-      },
-      {
-        name: "Crisp Fried Gobi",
-        description: "Golden-fried cauliflower in a light, flavourful batter — perfect for sharing.",
-        price: "₹149",
-      },
-      {
-        name: "Gobi Teriyaki",
-        description: "Crispy cauliflower in glossy teriyaki sauce, garnished with sesame and spring onion.",
-        price: "₹139",
+        name: "Crispy Fried Gobi",
+        description: "Golden-fried cauliflower in a light, crunchy batter.",
+        price: "₹199",
       },
       {
         name: "Gobi Manchurian",
-        description: "Crispy cauliflower tossed in tangy Manchurian sauce — dry or gravy.",
-        price: "₹139",
+        description: "Cauliflower tossed in tangy Manchurian sauce.",
+        price: "₹199",
       },
       {
-        name: "Honey Chilli Gobi",
-        description: "Crunch, sweetness and spice — cauliflower in honey chilli glaze with sesame.",
-        price: "₹159",
+        name: "Gobi Schezwan",
+        description: "Cauliflower wok-tossed in fiery schezwan sauce.",
+        price: "₹209",
       },
+    ],
+  },
+  {
+    title: "Starters – Paneer",
+    items: [
       {
-        name: "Gobi Singaporean",
-        description: "Cauliflower florets in spicy, tangy Singaporean-style sauces.",
-        price: "₹159",
-      },
-      {
-        name: "Gobi in Ginger and Schezwan",
-        description: "Cauliflower tossed in a heat-and-zest ginger schezwan sauce.",
-        price: "₹159",
-      },
-      {
-        name: "Veg Ball Manchurian",
-        description: "Golden vegetable balls in tangy Manchurian sauce — dry or gravy.",
-        price: "₹159",
-      },
-      {
-        name: "Chilly Garlic Paneer",
+        name: "Chilli Garlic Paneer",
         description: "Succulent paneer cubes in a fiery garlic-chilli sauce.",
-        price: "₹149",
+        price: "₹229",
       },
       {
-        name: "Paneer in Garlic and Schezwan",
-        description: "Soft paneer tossed in bold schezwan sauce with aromatic garlic.",
-        price: "₹159",
+        name: "Paneer Manchurian",
+        description: "Soft paneer in rich, tangy Manchurian sauce.",
+        price: "₹229",
       },
       {
-        name: "Honey Chilly Paneer",
-        description: "Crispy paneer in a honey glaze with a fiery chilli kick and sesame.",
-        price: "₹159",
+        name: "Honey Chilli Paneer",
+        description: "Paneer glazed in honey chilli with a sesame finish.",
+        price: "₹239",
       },
       {
-        name: "Dragon Chilly Paneer",
-        description: "Paneer cubes tossed in a bold, fiery dragon sauce with garlic and chillies.",
-        price: "₹159",
+        name: "Dragon Paneer",
+        description: "Paneer tossed in a bold, fiery dragon sauce.",
+        price: "₹239",
+      },
+    ],
+  },
+  {
+    title: "Starters – Babycorn",
+    items: [
+      {
+        name: "Chilli Babycorn",
+        description: "Golden babycorn tossed in spicy chilli-garlic sauce.",
+        price: "₹199",
       },
       {
-        name: "Paneer Teriyaki",
-        description: "Crispy paneer cubes glazed in sweet-savoury teriyaki.",
-        price: "₹159",
+        name: "Babycorn Manchurian",
+        description: "Crisp babycorn in rich, tangy Manchurian sauce.",
+        price: "₹199",
       },
       {
-        name: "Singaporean Paneer",
-        description: "Paneer cubes in a fiery, tangy Singaporean-style sauce.",
-        price: "₹159",
+        name: "Honey Chilli Babycorn",
+        description: "Babycorn glazed in honey chilli — sweet meets heat.",
+        price: "₹199",
       },
       {
-        name: "Chilly Baby Corn",
-        description: "Golden baby corn tossed in bold, spicy chilli-garlic sauce.",
-        price: "₹139",
+        name: "Dragon Babycorn",
+        description: "Babycorn in a bold, fiery dragon sauce.",
+        price: "₹199",
       },
       {
-        name: "Baby Corn Manchurian",
-        description: "Crispy baby corn in rich, tangy Manchurian sauce.",
-        price: "₹139",
+        name: "Chilli Pepper Babycorn",
+        description: "Babycorn tossed with cracked pepper and chillies.",
+        price: "₹199",
+      },
+    ],
+  },
+  {
+    title: "Starters – Mushroom",
+    items: [
+      {
+        name: "Chilli Mushroom",
+        description: "Fresh mushrooms in spicy chilli-garlic sauce.",
+        price: "₹209",
       },
       {
-        name: "Honey Chilly Baby Corn",
-        description: "Baby corn glazed in honey chilli — sweetness and spice in every bite.",
-        price: "₹159",
-      },
-      {
-        name: "Dragon Chilly Baby Corn",
-        description: "Baby corn tossed in fiery dragon sauce with savoury spices.",
-        price: "₹159",
-      },
-      {
-        name: "Chilly Pepper Corn",
-        description: "Crunchy peppercorns and fiery chillies with a tangy twist.",
-        price: "₹139",
-      },
-      {
-        name: "Singaporean Baby Corn",
-        description: "Baby corn in a zesty, spicy Singaporean-style sauce.",
-        price: "₹159",
-      },
-      {
-        name: "Chilly Mushroom",
-        description: "Fresh mushrooms in a spicy, savoury chilli-garlic sauce.",
-        price: "₹139",
-      },
-      {
-        name: "Mushroom Teriyaki",
-        description: "Mushrooms tossed in glossy, sweet-savoury teriyaki sauce.",
-        price: "₹159",
-      },
-      {
-        name: "Dragon Chilly Mushroom",
-        description: "Mushrooms in a fiery dragon sauce — for the serious spice lovers.",
-        price: "₹159",
+        name: "Dragon Mushroom",
+        description: "Mushrooms in a fiery dragon sauce — for spice lovers.",
+        price: "₹209",
       },
       {
         name: "Crispy Fried Mushroom",
-        description: "Mushrooms in a light crispy batter, fried to golden perfection.",
-        price: "₹159",
+        description: "Mushrooms in a light crispy batter, fried golden.",
+        price: "₹209",
       },
       {
         name: "Honey Chilli Mushroom",
-        description: "Crispy mushrooms in a honey glaze with a spicy chilli kick.",
-        price: "₹159",
+        description: "Mushrooms in a honey glaze with a chilli kick.",
+        price: "₹209",
       },
       {
         name: "Butter Garlic Mushroom",
-        description: "Mushrooms sautéed in creamy butter with aromatic garlic and herbs.",
-        price: "₹159",
+        description: "Mushrooms sautéed in creamy butter with aromatic garlic.",
+        price: "₹229",
       },
     ],
   },
@@ -203,104 +168,34 @@ export const menu: MenuCategory[] = [
     title: "Momos",
     items: [
       {
-        name: "Steamed Momos",
-        description: "Soft, fluffy dumplings steamed to perfection, with savoury fillings.",
-        price: "₹119",
+        name: "Veg Momo – Steamed",
+        description: "Soft dumplings steamed to perfection, with savoury filling.",
+        price: "₹189",
       },
       {
-        name: "Fried Momos",
-        description: "Bite-sized dumplings deep-fried to golden, crunchy perfection.",
-        price: "₹149",
-      },
-      {
-        name: "Schezwan Tossed Steamed Momos",
-        description: "Juicy steamed momos tossed in bold, spicy schezwan sauce.",
-        price: "₹169",
-      },
-      {
-        name: "Paneer Momos / Fried",
-        description: "Stuffed with soft, spiced paneer and fried to golden perfection.",
-        price: "₹169",
-      },
-      {
-        name: "Momos Combo",
-        description: "An assortment of steamed, fried and schezwan-tossed momos with spicy dips.",
-        price: "₹219",
-      },
-    ],
-  },
-  {
-    title: "Noodles",
-    items: [
-      {
-        name: "Veg Noodles",
-        description: "Stir-fried with fresh vegetables and a delicious blend of sauces.",
-        price: "₹149",
-      },
-      {
-        name: "Hakka Noodles",
-        description: "Wok-tossed with crunchy vegetables and aromatic spices.",
-        price: "₹159",
-      },
-      {
-        name: "Chilli Garlic Noodles",
-        description: "Wok-tossed with fresh vegetables, bold garlic and fiery chillies.",
-        price: "₹149",
-      },
-      {
-        name: "Mushroom Noodles",
-        description: "Stir-fried with fresh mushrooms, crunchy veggies and flavourful sauces.",
-        price: "₹159",
-      },
-      {
-        name: "Schezwan Noodles",
-        description: "Wok-tossed with vegetables and bold schezwan sauce — turn up the heat.",
-        price: "₹159",
-      },
-    ],
-  },
-  {
-    title: "Chinese Rice",
-    items: [
-      {
-        name: "Veg Fried Rice",
-        description: "Wok-tossed with fresh vegetables, fragrant spices and savoury sauces.",
-        price: "₹149",
-      },
-      {
-        name: "Schezwan Fried Rice",
-        description: "Stir-fried with vegetables and bold schezwan sauce.",
-        price: "₹179",
-      },
-      {
-        name: "Paneer Fried Rice",
-        description: "Soft paneer cubes stir-fried with vegetables and aromatic spices.",
-        price: "₹169",
-      },
-      {
-        name: "Mushroom Rice",
-        description: "Wok-tossed with fresh mushrooms, crunchy vegetables and savoury spices.",
-        price: "₹159",
-      },
-      {
-        name: "Bamboo Shoot Rice",
-        description: "Stir-fried with tender bamboo shoots and fresh vegetables.",
+        name: "Veg Momo – Fried",
+        description: "Bite-sized dumplings fried to golden, crunchy perfection.",
         price: "₹199",
       },
       {
-        name: "Chilly Garlic Fried Rice",
-        description: "Wok-tossed with vegetables, garlic and a spicy chilli kick.",
-        price: "₹149",
+        name: "Paneer Momo – Steamed",
+        description: "Steamed dumplings stuffed with soft, spiced paneer.",
+        price: "₹199",
       },
       {
-        name: "Corn Fried Rice",
-        description: "Sweet corn kernels stir-fried with vegetables and aromatic spices.",
-        price: "₹149",
+        name: "Paneer Momo – Fried",
+        description: "Paneer-filled dumplings fried to a golden crisp.",
+        price: "₹209",
       },
       {
-        name: "Triple Schezwan Fried Rice",
-        description: "Triple the heat — vegetables and bold schezwan sauce in every bite.",
-        price: "₹219",
+        name: "Schezwan Veg Momo – Fried",
+        description: "Fried veg momos tossed in bold schezwan sauce.",
+        price: "₹209",
+      },
+      {
+        name: "Schezwan Paneer Momo – Fried",
+        description: "Fried paneer momos tossed in fiery schezwan sauce.",
+        price: "₹209",
       },
     ],
   },
@@ -309,18 +204,110 @@ export const menu: MenuCategory[] = [
     items: [
       {
         name: "Chinese Chop Suey",
-        description: "Crispy noodles topped with vegetables and stir-fried in a flavourful sauce.",
-        price: "₹219",
-      },
-      {
-        name: "American Chop Suey",
-        description: "Crispy fried noodles topped with a savoury mix in a tangy sauce.",
-        price: "₹219",
+        description: "Crispy noodles topped with vegetables in a flavourful sauce.",
+        price: "₹299",
       },
       {
         name: "Dragon Chop Suey",
-        description: "Crispy noodles under a fiery, tangy sauce loaded with fresh vegetables.",
+        description: "Crispy noodles under a fiery, tangy vegetable sauce.",
+        price: "₹299",
+      },
+    ],
+  },
+  {
+    title: "Sizzlers",
+    items: [
+      {
+        name: "Chinese Sizzlers",
+        description: "Served smoking hot on a sizzling plate with sides.",
+        price: "₹299",
+      },
+    ],
+  },
+  {
+    title: "Rice",
+    items: [
+      {
+        name: "Veg Fried Rice",
+        description: "Wok-tossed with fresh vegetables and savoury sauces.",
+        price: "₹199",
+      },
+      {
+        name: "Schezwan Fried Rice",
+        description: "Stir-fried with vegetables and bold schezwan sauce.",
+        price: "₹199",
+      },
+      {
+        name: "Paneer Fried Rice",
+        description: "Soft paneer cubes stir-fried with vegetables and spices.",
         price: "₹219",
+      },
+      {
+        name: "Mushroom Fried Rice",
+        description: "Wok-tossed with fresh mushrooms and crunchy vegetables.",
+        price: "₹209",
+      },
+      {
+        name: "Bamboo Shoots Fried Rice",
+        description: "Stir-fried with tender bamboo shoots and fresh vegetables.",
+        price: "₹229",
+      },
+      {
+        name: "Chilli Garlic Fried Rice",
+        description: "Wok-tossed with vegetables, garlic and a chilli kick.",
+        price: "₹199",
+      },
+    ],
+  },
+  {
+    title: "Noodles",
+    items: [
+      {
+        name: "Veg Noodles",
+        description: "Stir-fried with fresh vegetables and a blend of sauces.",
+        price: "₹199",
+      },
+      {
+        name: "Hakka Noodles",
+        description: "Wok-tossed with crunchy vegetables and aromatic spices.",
+        price: "₹209",
+      },
+      {
+        name: "Chilli Garlic Noodles",
+        description: "Wok-tossed with bold garlic and fiery chillies.",
+        price: "₹199",
+      },
+      {
+        name: "Mushroom Noodles",
+        description: "Stir-fried with fresh mushrooms and flavourful sauces.",
+        price: "₹209",
+      },
+      {
+        name: "Schezwan Noodles",
+        description: "Wok-tossed with vegetables and bold schezwan sauce.",
+        price: "₹199",
+      },
+      {
+        name: "Paneer Noodles",
+        description: "Noodles tossed with soft paneer and fresh vegetables.",
+        price: "₹229",
+      },
+    ],
+  },
+  {
+    title: "Combos",
+    items: [
+      {
+        name: "Chinese Bowl",
+        description:
+          "One rice or noodle with a gravy. Rice: Veg Fried, Hakka, Chilli Garlic, Schezwan. Noodles: Veg, Hakka, Chilli Garlic, Schezwan. Gravy: Gobi, Mushroom, Babycorn, Veg Ball.",
+        price: "₹239",
+      },
+      {
+        name: "Chinese Combo",
+        description:
+          "Rice or noodles with a gravy. Rice/noodles: Veg Fried, Hakka, Chilli Garlic, Schezwan. Gravy: Gobi, Mushroom, Babycorn, Veg Ball.",
+        price: "₹299",
       },
     ],
   },
@@ -329,28 +316,28 @@ export const menu: MenuCategory[] = [
     items: [
       {
         name: "Veg Burger",
-        description: "Toasted bun, seasoned veggie patty, fresh lettuce, tomato and tangy sauces.",
-        price: "₹69",
+        description: "Toasted bun with a seasoned veggie patty and tangy sauces.",
+        price: "₹129",
       },
       {
         name: "Paneer Burger",
-        description: "A soft bun packed with spiced paneer patty, crisp veggies and tangy sauces.",
-        price: "₹79",
+        description: "A soft bun packed with spiced paneer patty and crisp veggies.",
+        price: "₹139",
       },
       {
         name: "Cheese Veg Burger",
-        description: "Spiced veggie patty topped with creamy cheese and fresh veggies.",
-        price: "₹89",
+        description: "Veggie patty topped with creamy cheese and fresh veggies.",
+        price: "₹139",
       },
       {
         name: "Aloo Tikki Burger",
-        description: "Crispy, golden aloo tikki with fresh veggies in a soft bun.",
-        price: "₹69",
+        description: "Crispy golden aloo tikki with fresh veggies in a soft bun.",
+        price: "₹129",
       },
       {
         name: "Mexican Burger",
-        description: "Tangy salsa, creamy guacamole and a kick of spicy jalapeños.",
-        price: "₹89",
+        description: "Tangy salsa and a kick of spice in every bite.",
+        price: "₹129",
       },
     ],
   },
@@ -358,29 +345,24 @@ export const menu: MenuCategory[] = [
     title: "Sandwich",
     items: [
       {
-        name: "Veg Grill Sandwich",
-        description: "Fresh veggies, melted cheese and savoury sauces, grilled to perfection.",
-        price: "₹79",
+        name: "Veg Cheese Sandwich",
+        description: "Fresh veggies and melted cheese in toasted bread.",
+        price: "₹149",
       },
       {
-        name: "Cheese Garlic Corn Sandwich",
-        description: "Creamy cheese, aromatic garlic and sweet corn in toasted bread.",
-        price: "₹99",
-      },
-      {
-        name: "Creamy Sandwich",
-        description: "Creamy cheese, fresh veggies and flavourful spreads layered in soft bread.",
-        price: "₹89",
+        name: "Cheese Corn Sandwich",
+        description: "Creamy cheese and sweet corn, toasted golden.",
+        price: "₹149",
       },
       {
         name: "Paneer Sandwich",
-        description: "Spiced grilled paneer, fresh veggies and tangy sauces.",
-        price: "₹99",
+        description: "Spiced grilled paneer with fresh veggies and tangy sauces.",
+        price: "₹149",
       },
       {
-        name: "Spinach Corn Sandwich",
-        description: "Fresh spinach, sweet corn and creamy cheese in crispy toasted bread.",
-        price: "₹99",
+        name: "Thandoori Paneer Sandwich",
+        description: "Thandoori-spiced paneer layered in toasted bread.",
+        price: "₹149",
       },
     ],
   },
@@ -388,29 +370,44 @@ export const menu: MenuCategory[] = [
     title: "Pizza",
     items: [
       {
-        name: "Margherita",
-        description: "Crispy crust with tangy tomato sauce, fresh mozzarella and aromatic basil.",
+        name: "Margherita Pizza",
+        description: "Crispy crust with tangy tomato sauce and melted mozzarella.",
         price: "₹219",
       },
       {
-        name: "Veg Loaded",
-        description: "Piled high with fresh veggies, melted cheese and savoury tomato sauce.",
-        price: "₹219",
+        name: "Veg Loaded Pizza",
+        description: "Piled high with fresh veggies and melted cheese.",
+        price: "₹259",
       },
       {
         name: "Paneer Tikka Pizza",
-        description: "Tangy paneer tikka, fresh veggies, melted cheese and aromatic spices.",
-        price: "₹219",
+        description: "Tangy paneer tikka, fresh veggies and aromatic spices.",
+        price: "₹259",
       },
       {
         name: "Cheese Corn Pizza",
         description: "Creamy cheese and sweet corn on a perfectly baked crust.",
-        price: "₹199",
+        price: "₹259",
       },
       {
         name: "Cheese Paneer Pizza",
-        description: "Tomato sauce, succulent paneer cubes and a generous layer of melted cheese.",
-        price: "₹219",
+        description: "Tomato sauce, succulent paneer and a generous cheese layer.",
+        price: "₹259",
+      },
+      {
+        name: "Heaven's Garden Pizza",
+        description: "A garden of fresh vegetables on a crisp baked base.",
+        price: "₹249",
+      },
+      {
+        name: "Farmhouse Pizza",
+        description: "Loaded with farm-fresh veggies and stretchy cheese.",
+        price: "₹249",
+      },
+      {
+        name: "Barbeque Pizza",
+        description: "Smoky barbecue sauce with vegetables and melted cheese.",
+        price: "₹249",
       },
     ],
   },
@@ -418,34 +415,24 @@ export const menu: MenuCategory[] = [
     title: "Pasta",
     items: [
       {
-        name: "Spinach Corn Mac 'n' Cheese",
-        description: "Tender pasta in a velvety cheese sauce with spinach and sweet corn.",
-        price: "₹179",
+        name: "Mac And Cheese Pasta",
+        description: "Tender pasta in a velvety cheese sauce.",
+        price: "₹249",
       },
       {
-        name: "Pasta Pesto",
-        description: "Al dente pasta in a fragrant pesto of basil, garlic, olive oil and pine nuts.",
-        price: "₹179",
-      },
-      {
-        name: "Pasta Alfredo",
-        description: "Smothered in a rich, velvety Alfredo sauce of butter, cream and parmesan.",
-        price: "₹179",
-      },
-      {
-        name: "White Cream Cheese Veg",
-        description: "Al dente pasta in a creamy white cheese sauce loaded with vegetables.",
-        price: "₹179",
-      },
-      {
-        name: "Pasta Arboreta",
-        description: "Al dente pasta in a rich blend of fresh herbs, vegetables and savoury sauces.",
-        price: "₹179",
+        name: "Pasta Alfredo (White Sauce)",
+        description: "Smothered in a rich, creamy Alfredo sauce.",
+        price: "₹259",
       },
       {
         name: "Pink Sauce Pasta",
-        description: "Creamy, tangy sauce of rich cream and zesty tomatoes.",
-        price: "₹179",
+        description: "A creamy, tangy blend of cream and zesty tomatoes.",
+        price: "₹249",
+      },
+      {
+        name: "Red Sauce Pasta",
+        description: "Al dente pasta in a bold, tangy tomato sauce.",
+        price: "₹249",
       },
     ],
   },
@@ -454,23 +441,23 @@ export const menu: MenuCategory[] = [
     items: [
       {
         name: "French Fries",
-        description: "Golden and crunchy outside, soft inside — always delicious.",
-        price: "₹69",
+        description: "Golden and crunchy outside, soft inside.",
+        price: "₹99",
       },
       {
-        name: "Peri Peri Fries",
-        description: "Crispy fries tossed in zesty, spicy peri peri seasoning.",
-        price: "₹79",
+        name: "Periperi Fries",
+        description: "Crispy fries tossed in zesty peri peri seasoning.",
+        price: "₹109",
       },
       {
         name: "Masala Fries",
-        description: "Golden fries tossed in tangy, aromatic masala seasoning.",
-        price: "₹79",
+        description: "Golden fries tossed in tangy, aromatic masala.",
+        price: "₹109",
       },
       {
         name: "Cheese Fries",
         description: "Crispy fries smothered in rich, creamy cheese sauce.",
-        price: "₹99",
+        price: "₹129",
       },
     ],
   },
@@ -478,99 +465,74 @@ export const menu: MenuCategory[] = [
     title: "Nachos",
     items: [
       {
-        name: "Nachos with Dip",
-        description: "Crispy tortilla chips served with a tangy, flavourful dip.",
-        price: "₹69",
-      },
-      {
-        name: "Cheese Nachos with Dip",
-        description: "Tortilla chips loaded with melted cheese and a tangy dip.",
-        price: "₹89",
-      },
-      {
-        name: "Masala Cheese Nachos with Dip",
-        description: "Melted cheese, tangy masala seasoning and a flavourful dip.",
+        name: "Nachos With Dip",
+        description: "Crispy tortilla chips with a tangy, flavourful dip.",
         price: "₹99",
       },
       {
-        name: "Mixicon Nachos",
-        description: "Tortilla chips, melted cheese, fresh veggies and zesty seasonings with dip.",
-        price: "₹119",
-      },
-    ],
-  },
-  {
-    title: "Sizzlers",
-    items: [
-      {
-        name: "Chinese Sizzler",
-        description: "A sizzling platter of stir-fried noodles, crispy veggies and flavourful sauces.",
-        price: "₹259",
-      },
-      {
-        name: "Continental Special",
-        description: "Grilled veggies, creamy mash, herbed rice, seasoned patties and rich sauce.",
-        price: "₹249",
-      },
-    ],
-  },
-  {
-    title: "Milk Shakes",
-    items: [
-      {
-        name: "Vanilla Milk Shake",
-        description: "Rich, creamy milk blended with luscious vanilla ice cream.",
-        price: "₹99",
-      },
-      {
-        name: "Caramel Popcorn Milk Shake",
-        description: "Caramel-infused shake topped with crispy caramel popcorn.",
-        price: "₹109",
-      },
-      {
-        name: "Nutella Milk Shake",
-        description: "Rich Nutella, chilled milk and velvety ice cream with whipped cream.",
-        price: "₹109",
-      },
-      {
-        name: "Strawberry Milk Shake",
-        description: "Juicy strawberries, rich ice cream and creamy milk.",
-        price: "₹109",
-      },
-      {
-        name: "Blueberry Milk Shake",
-        description: "Juicy blueberries blended with ice cream and creamy milk.",
-        price: "₹109",
-      },
-      {
-        name: "Peanut Butter Banana Milk Shake",
-        description: "Ripe bananas, smooth peanut butter and chilled milk.",
+        name: "Cheese Nachos",
+        description: "Tortilla chips loaded with melted cheese.",
         price: "₹139",
       },
       {
-        name: "Litchi Colada",
-        description: "Juicy litchis, creamy coconut and rich milk — smooth and refreshing.",
-        price: "₹109",
+        name: "Mexican Nachos",
+        description: "Tortilla chips topped with salsa, jalapeños and seasonings.",
+        price: "₹149",
+      },
+      {
+        name: "Mexican Cheese Nachos",
+        description: "Melted cheese, salsa, jalapeños and zesty seasonings.",
+        price: "₹169",
       },
     ],
   },
   {
-    title: "Smoothies",
+    title: "Maggie",
     items: [
       {
-        name: "Apple Peanut Smoothie",
-        description: "Fresh apples, creamy peanut butter and chilled milk — wholesome and filling.",
-        price: "₹119",
+        name: "Vegetable Maggie",
+        description: "Classic Maggie tossed with fresh vegetables.",
+        price: "₹79",
       },
       {
-        name: "Strawberry Smoothie",
-        description: "A creamy blend of fresh strawberries, yogurt and a touch of sweetness.",
-        price: "₹119",
+        name: "Cheese Maggie",
+        description: "Comforting Maggie topped with melted cheese.",
+        price: "₹99",
       },
       {
-        name: "Corn Flakes Smoothie",
-        description: "Crunchy cornflakes, creamy yogurt and a touch of sweetness.",
-        price: "₹119",
+        name: "Cheese & Chilli Maggie",
+        description: "Maggie with melted cheese and a chilli kick.",
+        price: "₹99",
+      },
+    ],
+  },
+  {
+    title: "Bread",
+    items: [
+      {
+        name: "Garlic Bread",
+        description: "Warm, buttery bread infused with garlic.",
+        price: "₹79",
+      },
+      {
+        name: "Cheese Garlic Bread",
+        description: "Garlic bread loaded with melted cheese.",
+        price: "₹99",
+      },
+      {
+        name: "Chilli Cheese Garlic Bread",
+        description: "Cheesy garlic bread with a fiery chilli kick.",
+        price: "₹99",
+      },
+    ],
+  },
+  {
+    title: "Extras",
+    items: [
+      {
+        name: "Extra Cheese",
+        description: "Add a generous layer of extra cheese to any dish.",
+        price: "₹25",
       },
     ],
   },
@@ -578,29 +540,64 @@ export const menu: MenuCategory[] = [
     title: "Mojitos",
     items: [
       {
-        name: "Strawberry Fizz",
-        description: "Fresh strawberries, mint, lime and a splash of soda.",
-        price: "₹99",
-      },
-      {
         name: "Green Apple",
-        description: "Green apples, mint, lime and a fizzy, cooling splash of soda.",
-        price: "₹99",
+        description: "Crisp, refreshing and fizzing with mint.",
+        price: "₹129",
       },
       {
-        name: "Mint Breeze",
-        description: "Fresh mint, lime and a hint of sweetness, topped with soda.",
-        price: "₹99",
+        name: "Mint",
+        description: "Classic cool mint over crushed ice.",
+        price: "₹129",
       },
       {
         name: "Passion Fruit",
-        description: "Fresh passion fruit, mint, lime and a fizzy splash of soda.",
-        price: "₹99",
+        description: "Tropical, tangy and wonderfully refreshing.",
+        price: "₹129",
       },
       {
         name: "Blue Lagoon",
-        description: "Lime, mint and blue curaçao topped with soda for a citrusy kick.",
-        price: "₹99",
+        description: "An electric blue refresher with citrus notes.",
+        price: "₹129",
+      },
+      {
+        name: "Blue Berry",
+        description: "Sweet, mellow blueberry over crushed ice.",
+        price: "₹139",
+      },
+      {
+        name: "Orange Basil",
+        description: "Bright orange with an aromatic basil twist.",
+        price: "₹129",
+      },
+      {
+        name: "Strawberry",
+        description: "Sweet, juicy strawberry fizz.",
+        price: "₹129",
+      },
+      {
+        name: "Virgin",
+        description: "The classic virgin mojito — lime, mint and soda.",
+        price: "₹139",
+      },
+    ],
+  },
+  {
+    title: "Sodas",
+    items: [
+      {
+        name: "Fresh Lime Juice",
+        description: "Freshly squeezed lime, served chilled.",
+        price: "₹69",
+      },
+      {
+        name: "Fresh Mint Juice",
+        description: "Cool mint blended with fresh lime.",
+        price: "₹79",
+      },
+      {
+        name: "Lime Soda",
+        description: "Fizzy soda with a sharp splash of lime.",
+        price: "₹79",
       },
     ],
   },
@@ -608,34 +605,94 @@ export const menu: MenuCategory[] = [
     title: "Mocktails",
     items: [
       {
-        name: "Virgin Pina Colada",
-        description: "Creamy coconut milk, pineapple juice and a touch of sweetness.",
-        price: "₹69",
+        name: "Green Apple Chilly",
+        description: "Sweet green apple with a surprising chilly kick.",
+        price: "₹139",
+      },
+    ],
+  },
+  {
+    title: "Milk Shakes",
+    items: [
+      {
+        name: "Chocolate",
+        description: "Thick, rich and blended with real chocolate.",
+        price: "₹179",
       },
       {
-        name: "Shirley Temple",
-        description: "A fizzy blend of ginger ale, grenadine and a maraschino cherry.",
-        price: "₹89",
+        name: "Vanilla",
+        description: "Smooth, creamy classic vanilla.",
+        price: "₹179",
       },
       {
-        name: "Blue Lagoon",
-        description: "Lime, blue curaçao syrup and soda — fizzy, tangy and vibrant.",
-        price: "₹89",
+        name: "Nutella",
+        description: "Blended thick with creamy hazelnut spread.",
+        price: "₹199",
       },
       {
-        name: "Love Passion",
-        description: "Sweet and tangy passion fruit with citrus juices, served chilled.",
-        price: "₹99",
+        name: "Strawberry",
+        description: "Sweet, fruity and perfectly creamy.",
+        price: "₹199",
       },
       {
-        name: "Twisster",
-        description: "Citrus, mint and soda — zesty, fizzy and refreshing.",
-        price: "₹99",
+        name: "Blueberry",
+        description: "Mellow blueberry in a thick, cold shake.",
+        price: "₹199",
       },
       {
-        name: "Caribbean Blue",
-        description: "Tropical fruit juices, coconut and a splash of blue syrup.",
-        price: "₹99",
+        name: "Peanut Butter",
+        description: "Rich, nutty and protein-packed.",
+        price: "₹199",
+      },
+      {
+        name: "Kitkat",
+        description: "Crunchy wafer-chocolate blended into a thick shake.",
+        price: "₹199",
+      },
+      {
+        name: "Oreo",
+        description: "Cookies-and-cream blended thick and cold.",
+        price: "₹199",
+      },
+      {
+        name: "Cold Coffee / Frappe",
+        description: "Chilled, frothy and full of coffee kick.",
+        price: "₹189",
+      },
+      {
+        name: "Hazelnut Frappe",
+        description: "Icy coffee blended with roasted hazelnut.",
+        price: "₹199",
+      },
+      {
+        name: "Choco Chip Shake",
+        description: "Loaded with chocolate chips in every sip.",
+        price: "₹219",
+      },
+      {
+        name: "Ferrero Rocher",
+        description: "A decadent shake topped with hazelnut chocolate.",
+        price: "₹239",
+      },
+    ],
+  },
+  {
+    title: "Ice Cream",
+    items: [
+      {
+        name: "Honeymoon Special",
+        description: "A house-special sundae made for sharing.",
+        price: "₹239",
+      },
+      {
+        name: "Gudbud",
+        description: "A miluru of ice cream, fruits, jelly and nuts.",
+        price: "₹239",
+      },
+      {
+        name: "Double Sundae",
+        description: "Two layers of ice cream, sauce and toppings.",
+        price: "₹209",
       },
     ],
   },

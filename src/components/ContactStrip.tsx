@@ -43,6 +43,13 @@ export function ContactStrip() {
             <br />
             <a
               className="underline transition-colors hover:text-magenta"
+              href={`tel:${cafe.mobileHref}`}
+            >
+              {cafe.mobileDisplay}
+            </a>
+            <br />
+            <a
+              className="underline transition-colors hover:text-magenta"
               href={`tel:${cafe.phoneHref}`}
             >
               {cafe.phoneDisplay}
