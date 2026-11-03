@@ -32,6 +32,7 @@ const row2: GalleryImage[] = [
   { src: galleryMomos.url, alt: "Steamed paneer momos with dips" },
   { src: galleryKitkat.url, alt: "KitKat shake topped with ice cream" },
   { src: galleryFrappe.url, alt: "Chocolate drizzled frappe" },
+  { src: galleryShake.url, alt: "Blueberry milkshake with fresh mint" },
 ];
 
 function MarqueeRow({
