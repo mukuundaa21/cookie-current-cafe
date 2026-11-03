@@ -12,6 +12,8 @@ import gallerySandwich from "@/assets/gallery-sandwich.jpg.asset.json";
 import galleryMomos from "@/assets/gallery-paneer-momos.jpg.asset.json";
 import galleryKitkat from "@/assets/gallery-kitkat-shake.jpg.asset.json";
 import galleryFrappe from "@/assets/gallery-choco-frappe.jpg.asset.json";
+import galleryShake from "@/assets/gallery-blueberry-shake.jpg.asset.json";
+import galleryPool from "@/assets/gallery-pool-table.jpg.asset.json";
 
 type GalleryImage = { src: string; alt: string };
 
