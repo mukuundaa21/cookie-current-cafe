@@ -12,6 +12,8 @@ import gallerySandwich from "@/assets/gallery-sandwich.jpg.asset.json";
 import galleryMomos from "@/assets/gallery-paneer-momos.jpg.asset.json";
 import galleryKitkat from "@/assets/gallery-kitkat-shake.jpg.asset.json";
 import galleryFrappe from "@/assets/gallery-choco-frappe.jpg.asset.json";
+import galleryShake from "@/assets/gallery-blueberry-shake.jpg.asset.json";
+import galleryPool from "@/assets/gallery-pool-table.jpg.asset.json";
 
 type GalleryImage = { src: string; alt: string };
 
@@ -21,6 +23,7 @@ const row1: GalleryImage[] = [
   { src: galleryBurger.url, alt: "Veg burger served with dip" },
   { src: galleryGobi.url, alt: "Gobi Manchurian tossed in sauce" },
   { src: galleryFries.url, alt: "Golden french fries" },
+  { src: galleryPool.url, alt: "Pool table game night at the cafe" },
 ];
 
 const row2: GalleryImage[] = [
@@ -29,6 +32,7 @@ const row2: GalleryImage[] = [
   { src: galleryMomos.url, alt: "Steamed paneer momos with dips" },
   { src: galleryKitkat.url, alt: "KitKat shake topped with ice cream" },
   { src: galleryFrappe.url, alt: "Chocolate drizzled frappe" },
+  { src: galleryShake.url, alt: "Blueberry milkshake with fresh mint" },
 ];
 
 function MarqueeRow({
