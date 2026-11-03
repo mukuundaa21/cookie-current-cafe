@@ -39,8 +39,8 @@ function MenuPage() {
             Menu
           </h1>
           <p className="mt-3 text-paper">
-            Everything is made fresh through the day, from
-            morning soups to late-night mocktails.
+            Everything is made fresh through the day — most dishes are
+            prepared in 15–20 minutes.
           </p>
         </div>
       </header>

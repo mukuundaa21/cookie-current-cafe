@@ -686,7 +686,7 @@ export const menu: MenuCategory[] = [
       },
       {
         name: "Gudbud",
-        description: "A miluru of ice cream, fruits, jelly and nuts.",
+        description: "A medley of ice cream, fruits, jelly and nuts.",
         price: "₹239",
       },
       {

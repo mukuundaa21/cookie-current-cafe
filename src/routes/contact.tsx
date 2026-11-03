@@ -91,6 +91,10 @@ function ContactPage() {
                 {EMAIL}
               </a>
               <br />
+              <a className="underline hover:text-magenta" href={`tel:${cafe.mobileHref}`}>
+                {cafe.mobileDisplay}
+              </a>
+              <br />
               <a className="underline hover:text-magenta" href={`tel:${cafe.phoneHref}`}>
                 {cafe.phoneDisplay}
               </a>
