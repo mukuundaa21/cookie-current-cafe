@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+
 // Gallery photos — Garuda Cafe originals served from the CDN.
 // To add a photo: upload it via chat and point a new .asset.json here.
 import galleryPizza from "@/assets/gallery-pizza.jpg.asset.json";
