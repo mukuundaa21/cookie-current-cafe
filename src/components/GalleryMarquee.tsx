@@ -23,6 +23,7 @@ const row1: GalleryImage[] = [
   { src: galleryBurger.url, alt: "Veg burger served with dip" },
   { src: galleryGobi.url, alt: "Gobi Manchurian tossed in sauce" },
   { src: galleryFries.url, alt: "Golden french fries" },
+  { src: galleryPool.url, alt: "Pool table game night at the cafe" },
 ];
 
 const row2: GalleryImage[] = [
