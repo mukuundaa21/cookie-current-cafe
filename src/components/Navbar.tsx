@@ -5,6 +5,7 @@ export const navLinks = [
   { to: "/", label: "Home" },
   { to: "/menu", label: "Menu" },
   { to: "/gallery", label: "Gallery" },
+  { to: "/360-view", label: "360 View" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
