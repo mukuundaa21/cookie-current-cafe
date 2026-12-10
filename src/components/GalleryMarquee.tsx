@@ -27,6 +27,30 @@ const row2: GalleryImage[] = [
   { src: galleryUrl("gallery-blueberry-shake.jpg"), alt: "Blueberry milkshake with fresh mint", position: "50% 19%" },
 ];
 
+// Ambience photos live in public/assets/ambience/ (served from /assets/ambience/...).
+// Same rules as above: add/swap a JPG in that folder, then edit a line below.
+const ambienceUrl = (file: string) => `/assets/ambience/${file}`;
+
+const ambienceRow1: GalleryImage[] = [
+  { src: ambienceUrl("ambience-upper-floor-chandelier.jpg"), alt: "Upper floor with a ring chandelier and yellow walls", position: "62% 50%" },
+  { src: ambienceUrl("ambience-terrace-pool-table.jpg"), alt: "Terrace with a pool table and high seating", position: "41% 50%" },
+  { src: ambienceUrl("ambience-reading-nook.jpg"), alt: "Reading nook with a bookshelf and floor cushions", position: "50% 34%" },
+  { src: ambienceUrl("ambience-terrace-sunset-seating.jpg"), alt: "Terrace tables under rope lamps at sunset", position: "50% 33%" },
+  { src: ambienceUrl("ambience-arch-counter.jpg"), alt: "Yellow arch with the cafe counter and curtains", position: "50% 91%" },
+  { src: ambienceUrl("ambience-rope-lights-night.jpg"), alt: "Rope pendant lamps over the terrace at night", position: "50% 14%" },
+  { src: ambienceUrl("ambience-signboard.jpg"), alt: "Garuda Cafe signboard on the street", position: "50% 79%" },
+];
+
+const ambienceRow2: GalleryImage[] = [
+  { src: ambienceUrl("ambience-dining-area.jpg"), alt: "Dining area with a world map wall and tall curtains", position: "50% 57%" },
+  { src: ambienceUrl("ambience-pool-balls-closeup.jpg"), alt: "Pool balls on green felt", position: "38% 50%" },
+  { src: ambienceUrl("ambience-cozy-corner.jpg"), alt: "Cozy corner table with warm strip lighting", position: "50% 80%" },
+  { src: ambienceUrl("ambience-pool-game-night.jpg"), alt: "Friends playing pool at night", position: "50% 45%" },
+  { src: ambienceUrl("ambience-world-map-wall.jpg"), alt: "Wooden world map on the yellow wall", position: "50% 50%" },
+  { src: ambienceUrl("ambience-buddha-cushion.jpg"), alt: "Velvet cushion with an embroidered Buddha face", position: "50% 25%" },
+  { src: ambienceUrl("ambience-pool-table-lamps.jpg"), alt: "Pool table under green hanging lamps", position: "50% 57%" },
+];
+
 function MarqueeRow({
   images,
   direction,
@@ -65,6 +89,22 @@ export function GalleryMarquee() {
       <MarqueeRow images={row1} direction="left" />
       <div className="h-4" aria-hidden="true" />
       <MarqueeRow images={row2} direction="right" />
+
+      {/* Ambience */}
+      <div className="mt-14 text-center md:mt-20">
+        <h2 className="font-display text-3xl font-bold text-mustard md:text-4xl">
+          Ambience
+        </h2>
+        <div
+          className="mx-auto mt-3 h-1 w-16 rounded-full bg-magenta"
+          aria-hidden="true"
+        />
+      </div>
+      <div className="mt-8">
+        <MarqueeRow images={ambienceRow1} direction="left" />
+        <div className="h-4" aria-hidden="true" />
+        <MarqueeRow images={ambienceRow2} direction="right" />
+      </div>
 
       <div className="mt-12 text-center">
         <p className="font-display text-2xl font-semibold text-mustard">
