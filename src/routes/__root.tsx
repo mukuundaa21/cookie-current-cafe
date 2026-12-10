@@ -134,13 +134,15 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Cookie artwork sits behind every page */}
+      {/* Cafe photo sits behind every page. The cream gradient on top is a readability
+          scrim so dark text stays legible: raise 0.6 for more cream, lower it to show more photo. */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat"
         style={{
-  backgroundImage: "url('/assets/cafe-background.png')",
-}}
+          backgroundImage:
+            "linear-gradient(rgba(255, 246, 220, 0.6), rgba(255, 246, 220, 0.6)), url('/assets/cafe-background.jpg')",
+        }}
       />
       <div className="flex min-h-screen flex-col">
         <Navbar />
