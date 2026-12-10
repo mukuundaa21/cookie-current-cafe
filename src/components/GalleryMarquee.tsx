@@ -1,38 +1,30 @@
 import { Link } from "@tanstack/react-router";
 
-// Gallery photos — Garuda Cafe originals served from the CDN.
-// To add a photo: upload it via chat and point a new .asset.json here.
-import galleryPizza from "@/assets/gallery-pizza.jpg.asset.json";
-import galleryNachos from "@/assets/gallery-nachos.jpg.asset.json";
-import galleryBurger from "@/assets/gallery-burger.jpg.asset.json";
-import galleryGobi from "@/assets/gallery-gobi-manchurian.jpg.asset.json";
-import galleryFries from "@/assets/gallery-fries.jpg.asset.json";
-import gallerySoup from "@/assets/gallery-soup.jpg.asset.json";
-import gallerySandwich from "@/assets/gallery-sandwich.jpg.asset.json";
-import galleryMomos from "@/assets/gallery-paneer-momos.jpg.asset.json";
-import galleryKitkat from "@/assets/gallery-kitkat-shake.jpg.asset.json";
-import galleryFrappe from "@/assets/gallery-choco-frappe.jpg.asset.json";
-import galleryShake from "@/assets/gallery-blueberry-shake.jpg.asset.json";
-import galleryPool from "@/assets/gallery-pool-table.jpg.asset.json";
+// Gallery photos live in public/assets/gallery/ (served from /assets/gallery/...).
+// To add or swap a photo: drop the JPG in that folder and add/edit a line below.
+// `position` is the CSS object-position used when the photo is cropped to the 4:3 frame
+// ("50% 0%" = keep the top, "50% 100%" = keep the bottom).
 
-type GalleryImage = { src: string; alt: string };
+type GalleryImage = { src: string; alt: string; position?: string };
+
+const galleryUrl = (file: string) => `/assets/gallery/${file}`;
 
 const row1: GalleryImage[] = [
-  { src: galleryPizza.url, alt: "Farmhouse pizza fresh out of the oven" },
-  { src: galleryNachos.url, alt: "Mexican cheese nachos with salsa" },
-  { src: galleryBurger.url, alt: "Veg burger served with dip" },
-  { src: galleryGobi.url, alt: "Gobi Manchurian tossed in sauce" },
-  { src: galleryFries.url, alt: "Golden french fries" },
-  { src: galleryPool.url, alt: "Pool table game night at the cafe" },
+  { src: galleryUrl("gallery-pizza.jpg"), alt: "Farmhouse pizza fresh out of the oven", position: "50% 13%" },
+  { src: galleryUrl("gallery-nachos.jpg"), alt: "Mexican cheese nachos with salsa", position: "50% 47%" },
+  { src: galleryUrl("gallery-burger.jpg"), alt: "Veg burger served with dip", position: "50% 58%" },
+  { src: galleryUrl("gallery-gobi-manchurian.jpg"), alt: "Gobi Manchurian tossed in sauce", position: "50% 51%" },
+  { src: galleryUrl("gallery-fries.jpg"), alt: "Golden french fries", position: "50% 62%" },
+  { src: galleryUrl("gallery-pool-table.jpg"), alt: "Pool table game night at the cafe", position: "50% 79%" },
 ];
 
 const row2: GalleryImage[] = [
-  { src: gallerySoup.url, alt: "Hot soup served with greens" },
-  { src: gallerySandwich.url, alt: "Grilled sandwich loaded with veggies" },
-  { src: galleryMomos.url, alt: "Steamed paneer momos with dips" },
-  { src: galleryKitkat.url, alt: "KitKat shake topped with ice cream" },
-  { src: galleryFrappe.url, alt: "Chocolate drizzled frappe" },
-  { src: galleryShake.url, alt: "Blueberry milkshake with fresh mint" },
+  { src: galleryUrl("gallery-soup.jpg"), alt: "Hot soup served with greens", position: "50% 58%" },
+  { src: galleryUrl("gallery-sandwich.jpg"), alt: "Grilled sandwich loaded with veggies", position: "50% 54%" },
+  { src: galleryUrl("gallery-paneer-momos.jpg"), alt: "Steamed paneer momos with dips", position: "50% 65%" },
+  { src: galleryUrl("gallery-kitkat-shake.jpg"), alt: "KitKat shake topped with ice cream", position: "50% 37%" },
+  { src: galleryUrl("gallery-choco-frappe.jpg"), alt: "Chocolate drizzled frappe", position: "50% 24%" },
+  { src: galleryUrl("gallery-blueberry-shake.jpg"), alt: "Blueberry milkshake with fresh mint", position: "50% 19%" },
 ];
 
 function MarqueeRow({
@@ -58,6 +50,7 @@ function MarqueeRow({
             loading="lazy"
             width={480}
             height={360}
+            style={image.position ? { objectPosition: image.position } : undefined}
             className="aspect-[4/3] w-64 shrink-0 rounded-[18px] object-cover sm:w-80"
           />
         ))}
